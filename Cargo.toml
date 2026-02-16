@@ -1,0 +1,23 @@
+[package]
+name = "misp-rs"
+version = "0.1.0"
+edition = "2024"
+description = "MISP data models and STIX 2.1 conversion library"
+license = "MIT"
+repository = "https://github.com/Threatwise/misp-rs"
+keywords = ["misp", "stix", "threat-intelligence", "cybersecurity"]
+categories = ["data-structures", "parser-implementations"]
+authors = ["Threatwise"]
+readme = "README.md"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1.1", features = ["v4", "serde"] }
+stix-rs = "0.1"
+thiserror = "2.0"
+lazy_static = "1.4"
+regex = "1.10"
+pest = "2.7"
+pest_derive = "2.7"

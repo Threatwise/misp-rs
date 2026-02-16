@@ -1,0 +1,27 @@
+// STIX 2.1 Pattern Grammar
+pattern = { observation_expression_list }
+observation_expression_list = { observation_expression ~ (observation_op ~ observation_expression)* }
+observation_expression = { 
+    ("[" ~ comparison_expression_list ~ "]") ~ qualifier? |
+    ("(" ~ observation_expression_list ~ ")") ~ qualifier?
+}
+comparison_expression_list = { comparison_expression ~ (boolean_op ~ comparison_expression)* }
+comparison_expression = { identifier ~ op ~ value }
+
+observation_op = { "AND" | "OR" | "FOLLOWEDBY" | "and" | "or" | "followedby" }
+boolean_op = { "AND" | "OR" | "and" | "or" }
+
+qualifier = { within_qualifier | start_stop_qualifier | repeats_qualifier }
+within_qualifier = { ("WITHIN" | "within") ~ duration }
+start_stop_qualifier = { ("START" | "start") ~ timestamp ~ ("STOP" | "stop") ~ timestamp }
+repeats_qualifier = { ("REPEATS" | "repeats") ~ ASCII_DIGIT+ ~ ("TIMES" | "times") }
+
+duration = { (ASCII_DIGIT | ".")+ ~ ("SECONDS" | "seconds" | "DAYS" | "days" | "HOURS" | "hours") }
+timestamp = { "'" ~ (ASCII_DIGIT | "-" | ":" | "T" | "Z" | "." | " ")+ ~ "'" }
+
+identifier = { (ASCII_ALPHANUMERIC | ":" | "." | "_" | "-" | "[" | "]" | "*" | "'")+ }
+op = { "=" | "!=" | ">" | "<" | ">=" | "<=" | "IN" | "LIKE" | "MATCHES" | "ISSUBSET" | "ISSUPERSET" }
+value = { "'" ~ (ANY_EXCEPT_QUOTE)* ~ "'" | ASCII_DIGIT+ | "true" | "false" | "null" }
+ANY_EXCEPT_QUOTE = { !("'" ) ~ ANY }
+
+WHITESPACE = _{ " " | "\t" | "\r" | "\n" }
